@@ -1,0 +1,211 @@
+/*------------------------------------css for dashboard------------------------------------------------*/
+/* Disable smooth scrolling */
+html {
+  scroll-behavior: auto !important;
+}
+
+/* Disable horizontal scrolling */
+body {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.stApp {
+  height: 100vh;
+  scroll-padding-top: 0;
+  background-image: url("https://images.unsplash.com/photo-1634775183145-7682327ec2a1?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=3840?");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  image-rendering: -webkit-optimize-contrast;
+}
+/*---------- Style for text elements -------------- */
+
+.stApp h1 {
+  text-align: left;
+  color: rgb(214, 236, 208);
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 1rem;
+  text-shadow: 5px 1px 5px #131111;
+}
+/*style for title: choose a game */
+.title {
+  text-align: center;
+  color: rgb(111, 228, 15);
+  font-weight: 900;
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 10px #919191, 1px 2px 1px #919191, 1px 3px 1px #919191,
+    1px 4px 1px #919191, 1px 18px 6px rgba(16, 16, 16, 0.4),
+    1px 22px 10px rgba(16, 16, 16, 0.2), 1px 25px 35px rgba(16, 16, 16, 0.2),
+    1px 30px 60px rgba(16, 16, 16, 0.4);
+}
+/*style for description*/
+.muted {
+  color: rgba(9, 15, 1, 0.65);
+  font-size: large;
+  font-weight: 700;
+  margin-top: 8px;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.hint {
+  color: rgba(207, 221, 84, 0.9);
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+/*---------- Style for glassmorphic button -------------- */
+.stButton > button {
+  position: relative;
+  width: 150px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px auto;
+
+  background: rgba(235, 228, 228, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 0, 255, 0.3);
+  border-radius: 18px;
+
+  box-shadow: 0 0 35px rgba(180, 0, 255, 0.25);
+  transition: 0.4s ease;
+
+  color: #fff;
+  font-family: consolas;
+  font-size: 1.2em;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.stButton > button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 55px rgba(220, 0, 255, 0.7), 0 0 90px rgba(0, 200, 255, 0.45);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 0, 255, 0.6);
+}
+
+/*---------- Style for showing the results: true/false -------------- */
+.result-true {
+  background: linear-gradient(90deg, #0af52a, #bdcac196);
+  color: #02130f;
+  padding: 10px;
+  margin-top: 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-shadow: 5px 3px 5px rgba(0, 0, 0, 0.5);
+}
+
+.result-false {
+  background: linear-gradient(90deg, #ef4444, #e7b692);
+  color: white;
+  padding: 10px;
+  margin-top: 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-shadow: 5px 3px 5px rgba(0, 0, 0, 0.5);
+}
+
+/*---------- Style for check and back buttons -------------- */
+.st-key-glass-button button {
+  background: rgba(255, 255, 255, 0.185);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  padding: 0.08rem 2rem;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-shadow: 5px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.st-key-glass-button:hover button {
+  background: rgba(255, 255, 255, 0.048);
+  transform: translateY(-2px);
+}
+
+.st-key-glass-button:active button {
+  background: rgba(7, 197, 55, 0.048);
+  transform: translateY(1px);
+}
+
+/*---------- Style for input element -------------- */
+.st-key-input-number input {
+  background: rgba(184, 231, 182, 0.747);
+  /* border: 1px solid rgb(3, 75, 3); */
+  color: rgb(0, 17, 7);
+  padding-left: 20px;
+  /* padding: 0.08rem 1rem; */
+  /* border-radius: 10px; */
+  font-weight: 600;
+  cursor: text;
+}
+
+.st-key-input-number input:focus {
+  background: rgba(222, 253, 236, 0.979);
+  /* border: 1px solid rgb(3, 75, 3); */
+  /* outline:none; */
+}
+
+.st-key-input-number label {
+  color: rgb(214, 236, 208) !important;
+  font-weight: 700 !important;
+  font-size: 1.4rem !important;
+  text-shadow: 5px 2px 4px rgba(0, 0, 0, 0.5) !important;
+  margin-bottom: 0.5rem !important;
+}
+/*---------- Style for container -------------- */
+
+/*overall container style*/
+.st-key-center {
+  display: grid;
+  justify-content: center;
+  align-items: left;
+  height: 100vh;
+}
+
+/*outside container with glassmorphic effect*/
+.st-key-glass-container {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.068);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 100px auto;
+}
+
+/* two sections in grid */
+.st-key-glass-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* left and right sections */
+.st-key-glass-section-left {
+  background: rgba(255, 255, 255, 0.021);
+  border-radius: 12px;
+  padding: 1.2rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.st-key-glass-section-right {
+  background: rgba(214, 12, 12, 0.1);
+  border-radius: 12px;
+  padding: 1.2rem;
+  text-align: left;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.4s ease;
+}
