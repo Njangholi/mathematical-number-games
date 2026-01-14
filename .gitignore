@@ -34,3 +34,20 @@ Thumbs.db
 # Ignore coverage reports
 htmlcov/
 .coverage
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+*.mypy_cache/
+
+# Ignore static analysis reports
+static_analysis/
+lint_reports/
+pylint_reports/
+.ruff_cache/
+*.ruff_cache/
+
+# Streamlit
+.streamlit/secrets.toml
+.streamlit
