@@ -1,33 +1,51 @@
 """Streamlit dashboard for number games."""
-from pathlib import Path
+
 import sys
 import time
+from pathlib import Path
+
 import streamlit as st
+
 from games import (
-    is_happy_number, is_perfect_number, is_harshad_number, is_automorphic_number,
-    is_kaprekar_number, is_disarium_number, is_evil_number, is_duck_number,
-    is_smith_number, is_abundant_number, is_deficient_number, is_palindrome_number
+    is_abundant_number,
+    is_automorphic_number,
+    is_deficient_number,
+    is_disarium_number,
+    is_duck_number,
+    is_evil_number,
+    is_happy_number,
+    is_harshad_number,
+    is_kaprekar_number,
+    is_palindrome_number,
+    is_perfect_number,
+    is_smith_number,
 )
 
 # Set page configuration
-st.set_page_config(page_title="Mathematical Number Games", page_icon="🎲", layout="centered")
+st.set_page_config(
+    page_title="Mathematical Number Games", page_icon="🎲", layout="centered"
+)
+
 
 # Add scroll to top function
 def scroll_to_top():
     """Scroll to the top of the Streamlit app."""
-    js = '''
+    js = """
         <script>
             document.addEventListener("DOMContentLoaded", function() {
                 window.scrollTo({top: 0, left: 0, behavior: "instant"});
             });
             window.scrollTo({top: 0, left: 0, behavior: "instant"});
         </script>
-    '''
+    """
     st.markdown(js, unsafe_allow_html=True)
+
 
 # ---------- Load CSS ----------
 # Add the src directory to sys.path for module imports
 sys.path.append(str(Path(__file__).resolve().parent))
+
+
 def load_css(file_name: str):
     """
     Load a CSS file and apply its styles to the Streamlit app.
@@ -43,6 +61,8 @@ def load_css(file_name: str):
             st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
     else:
         st.warning(f"⚠️ CSS file not found: {file_name}")
+
+
 # Load the CSS file
 load_css("styles/main.css")
 # ------------------- Streamlit App ------------------------------------
@@ -75,11 +95,14 @@ HINTS = {
     ),
     "Harshad Number": "A number divisible by the sum of its digits. e.g. 18 (1+8=9, 18%9==0).",
     "Automorphic Number": "Ends with its square. e.g. 625 → 625² = 390625 (ends with 625).",
-    "Kaprekar Number": "Square the number, split the representation, sum the halves to get the original. e.g. 45.",
-    "Disarium Number": "Sum of digits powered by their positions equals the number. e.g. 135 → 1¹+3²+5³=135.",
+    "Kaprekar Number": """Square the number, split the representation, sum the halves to get
+        the original. e.g. 45.""",
+    "Disarium Number": """Sum of digits powered by their positions equals the number. 
+        e.g. 135 → 1¹+3²+5³=135.""",
     "Evil Number": "Binary representation contains an even number of 1s. e.g. 9 -> 1001 (two 1s).",
     "Duck Number": "Contains at least one zero digit but does not start with zero. e.g. 120.",
-    "Smith Number": "A composite number where the sum of its digits equals the sum of digits of its prime factors.",
+    "Smith Number": """A composite number where the sum of its digits equals the sum of digits
+        of its prime factors.""",
     "Abundant Number": "Sum of proper divisors exceeds the number. e.g. 12 -> 1+2+3+4+6=16.",
     "Deficient Number": "Sum of proper divisors is less than the number. e.g. 15 -> 1+3+5=9.",
     "Palindrome Number": "Reads the same forwards and backwards. e.g. 1221, 808.",
@@ -116,7 +139,7 @@ EXAMPLES = {
 }
 
 # --- Flash-card selection: 4 per row, rectangular glassmorphism cards ---
-if 'choice' not in st.session_state:
+if "choice" not in st.session_state:
     # --- Initial game selection view ---
     st.markdown("<div class='title'>Choose a Game</div>", unsafe_allow_html=True)
     # List of games
@@ -124,7 +147,7 @@ if 'choice' not in st.session_state:
     # Display games in a grid of buttons
     for r in range(0, len(games), 4):
         cols = st.columns(4)
-        for i, game in enumerate(games[r:r+4]):
+        for i, game in enumerate(games[r : r + 4]):
             with cols[i]:
                 if st.button(game):
                     st.session_state.choice = game
@@ -138,44 +161,66 @@ choice = st.session_state.choice
 with st.container(key="center"):
     with st.container(key="glass-container"):
         with st.container(key="glass-sections"):
-            #left section for input
+            # left section for input
             with st.container(key="glass-section-left"):
                 st.markdown("<h1>Enter your number</h1>", unsafe_allow_html=True)
                 # set min_value depending on choice
                 min_val: int = 0 if choice == "Evil Number" else 1
-                num = st.number_input("Number",value=78 ,key="input-number", min_value=min_val)
-                if st.button(":grey_question: Check", key="glass-button",
-                             help="Check if the number satisfies the property"):
+                num = st.number_input(
+                    "Number", value=78, key="input-number", min_value=min_val
+                )
+                if st.button(
+                    ":grey_question: Check",
+                    key="glass-button",
+                    help="Check if the number satisfies the property",
+                ):
                     func = GAMES[choice]
                     try:
                         n = int(num)
                         valid = func(n)
                         if valid:
-                            st.markdown(f"<div class='result-true'>✅ {n} \
-                                        <strong>is</strong> a {choice}.</div>", \
-                                            unsafe_allow_html=True)
+                            st.markdown(
+                                f"<div class='result-true'>✅ {n} \
+                                        <strong>is</strong> a {choice}.</div>",
+                                unsafe_allow_html=True,
+                            )
                         else:
-                            st.markdown(f"<div class='result-false'>❌ {n} \
-                                <strong>is NOT</strong> a {choice}.</div>", \
-                                    unsafe_allow_html=True)
+                            st.markdown(
+                                f"<div class='result-false'>❌ {n} \
+                                <strong>is NOT</strong> a {choice}.</div>",
+                                unsafe_allow_html=True,
+                            )
                     except Exception as e:  # pylint: disable=broad-exception-caught
                         st.error(f"Error: {e}")
-            #right section for hints and descriptions
+            # right section for hints and descriptions
             with st.container(key="glass-section-right"):
-                st.markdown(f"""
+                st.markdown(
+                    f"""
                             <h1 style='font-size:30px'>{choice}</h1>
                             <div class='muted'>{HINTS[choice]}</div>
-                            <div class='hint'><strong>Input rule:</strong> {INPUT_RULES[choice]}</div>
-                            <div class='muted'><strong>Suggestions:</strong> {EXAMPLES[choice]}</div>
-                            """, unsafe_allow_html=True)
+                            <div class='hint'><strong>Input rule:</strong> 
+                            {INPUT_RULES[choice]}
+                            </div>
+                            <div class='muted'><strong>Suggestions:</strong> 
+                            {EXAMPLES[choice]}
+                            </div>
+                            """,
+                    unsafe_allow_html=True,
+                )
 
         st.markdown("<h1>Status</h1>", unsafe_allow_html=True)
-        st.markdown("<div class='muted' style='color: white'>Try different \
+        st.markdown(
+            "<div class='muted' style='color: white'>Try different \
             numbers — examples are shown above. Results are deterministic and \
-                instant.</div>", unsafe_allow_html=True)
-        if st.button(':leftwards_arrow_with_hook: Back to Games', \
-            key='glass button', help='Return to card selection'):
-            st.session_state.pop('choice', None)
+                instant.</div>",
+            unsafe_allow_html=True,
+        )
+        if st.button(
+            ":leftwards_arrow_with_hook: Back to Games",
+            key="glass button",
+            help="Return to card selection",
+        ):
+            st.session_state.pop("choice", None)
             scroll_to_top()
             time.sleep(0.01)
             st.rerun()
