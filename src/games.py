@@ -1,4 +1,3 @@
-
 """Number-games utility functions.
 
 Functions:
@@ -15,6 +14,7 @@ Functions:
     11. Deficient Number
     12. Palindrome Number
 """
+
 import sys
 from typing import Iterable
 
@@ -22,6 +22,7 @@ from typing import Iterable
 def _to_nonneg_int(n) -> int:
     """Convert input to non-negative int (raises if impossible)."""
     return abs(int(n))
+
 
 """Happy Number Function
 A happy number is defined by the following process:
@@ -37,14 +38,17 @@ Example:
 is_happy_number(19)  # True
 is_happy_number(2)   # False    
 """
+
+
 def is_happy_number(n: int) -> bool:
     """Return True if n is happy number."""
     n = _to_nonneg_int(n)
     seen = set()
     while n != 1 and n not in seen:
         seen.add(n)
-        n = sum(int(d)**2 for d in str(n))
+        n = sum(int(d) ** 2 for d in str(n))
     return n == 1
+
 
 """Perfect Number Function
 A perfect number is a positive integer that is equal to the sum of its proper positive divisors, 
@@ -60,13 +64,16 @@ n = 8
 Divisors: 1, 2, 4
 Sum: 1 + 2 + 4 = 7
 """
+
+
 def is_perfect_number(n: int) -> bool:
     """Return True if n is a perfect number (sum proper divisors == n)."""
     n = _to_nonneg_int(n)
     if n <= 1:
         return False
-    s = sum(i for i in range(1, n//2 + 1) if n % i == 0)
+    s = sum(i for i in range(1, n // 2 + 1) if n % i == 0)
     return s == n
+
 
 """Harshad Number Function
 A Harshad number (or Niven number) is an integer that is divisible by the sum of its digits.
@@ -78,11 +85,14 @@ is_harshad_number(33)  # False
 n = 33 
 Sum of digits: 3 + 3 = 6
 """
+
+
 def is_harshad_number(n: int) -> bool:
     """Return True if n is a Harshad (Niven) number."""
     n = _to_nonneg_int(n)
     total = sum(int(d) for d in str(n))
     return total != 0 and n % total == 0
+
 
 """Automorphic Number Function
 An automorphic number is a number whose square ends with the same digits as the number itself.
@@ -97,11 +107,14 @@ is_automorphic_number(77)   # False
 n = 77
 Square: 77^2 = 5929
 """
+
+
 def is_automorphic_number(n: int) -> bool:
     """Return True if n is automorphic (square ends with n)."""
     n = _to_nonneg_int(n)
     sq = str(n * n)
     return sq.endswith(str(n))
+
 
 """Kaprekar Number Function
 A Kaprekar number is a non-negative integer n such that if you square n and split the result into two parts,
@@ -130,6 +143,7 @@ Split: 10 | 0 (invalid since right part is all zeros)
 Sum: 10 + 0 = 10 (it's valid but doesn't match the required split)
 """
 
+
 def is_kaprekar_number(n: int) -> bool:
     """Return True if n is a Kaprekar number.
 
@@ -153,6 +167,7 @@ def is_kaprekar_number(n: int) -> bool:
     if set(right) == {"0"}:
         return False
     return int(left) + int(right) == n
+
 
 """Disarium Number Function
 A Disarium number is a number in which the sum of its digits powered with their respective positions equals the number itself.
@@ -178,10 +193,12 @@ Digit: 3, Position: 3, Contribution: 3^3 = 27
 Sum: 1 + 4 + 27 = 32
 """
 
+
 def is_disarium_number(n: int) -> bool:
     """Return True if n is a Disarium number."""
     n = _to_nonneg_int(n)
-    return sum(int(d)**(i+1) for i, d in enumerate(str(n))) == n
+    return sum(int(d) ** (i + 1) for i, d in enumerate(str(n))) == n
+
 
 """Evil Number Function
 An evil number is a non-negative integer that has an even number of 1s in its binary representation.
@@ -196,10 +213,13 @@ is_evil_number(7)   # False
 n = 7
 Binary: 111 (three 1s - odd)
 """
+
+
 def is_evil_number(n: int) -> bool:
     """Return True if n is an Evil number (even number of 1s in binary)."""
     n = _to_nonneg_int(n)
     return bin(n).count("1") % 2 == 0
+
 
 """Duck Number Function
 A duck number is a positive integer that has at least one zero in it, but no leading zeros.
@@ -208,13 +228,16 @@ is_duck_number(203)   # True
 is_duck_number(1203)  # True
 is_duck_number(0230)  # False (leading zero)
 """
+
+
 def is_duck_number(n: int) -> bool:
     """Return True if n is a Duck number (contains at least one zero digit,
     but does not start with zero).
     """
     n = _to_nonneg_int(n)
     s = str(n)
-    return s[0] != '0' and '0' in s
+    return s[0] != "0" and "0" in s
+
 
 """Smith Number Function
 A Smith number is a composite number for which the sum of its digits is equal to the sum of the digits in its prime factorization.
@@ -230,6 +253,8 @@ Digit: 2, Contribution: 2
 Digit: 2, Contribution: 2
 Sum: 2 + 2 = 4
 """
+
+
 def prime_factors(x: int) -> Iterable[int]:
     """Yield prime factors (with multiplicity) of x (x should be >= 2)."""
     x = int(x)
@@ -242,8 +267,11 @@ def prime_factors(x: int) -> Iterable[int]:
     if x > 1:
         yield x
 
+
 def digit_sum(x):
+    """This function is used "is_smith_number" function"""
     return sum(int(d) for d in str(abs(int(x))))
+
 
 def is_smith_number(n: int) -> bool:
     """Return True if n is a Smith number: composite and digit_sum(n) ==
@@ -257,6 +285,7 @@ def is_smith_number(n: int) -> bool:
     if len(factors) <= 1:
         return False
     return digit_sum(n) == sum(digit_sum(f) for f in factors)
+
 
 """Abundant Number Function
 An abundant number is a number for which the sum of its proper divisors is greater than the
@@ -274,13 +303,16 @@ Divisors: 1, 3, 5
 Sum: 1 + 3 + 5 = 9
 Sum < 15
 """
+
+
 def is_abundant_number(n: int) -> bool:
     """Return True if n is abundant (sum proper divisors > n)."""
     n = _to_nonneg_int(n)
     if n <= 1:
         return False
-    s = sum(i for i in range(1, n//2 + 1) if n % i == 0)
+    s = sum(i for i in range(1, n // 2 + 1) if n % i == 0)
     return s > n
+
 
 """Deficient Number Function
 A deficient number is a number for which the sum of its proper divisors is less than the
@@ -298,13 +330,16 @@ Divisors: 1, 2, 3, 4, 6
 Sum: 1 + 2 + 3 + 4 + 6 = 16
 Sum > 12
 """
+
+
 def is_deficient_number(n: int) -> bool:
     """Return True if n is deficient (sum proper divisors < n)."""
     n = _to_nonneg_int(n)
     if n <= 1:
         return True
-    s = sum(i for i in range(1, n//2 + 1) if n % i == 0)
+    s = sum(i for i in range(1, n // 2 + 1) if n % i == 0)
     return s < n
+
 
 """Palindrome Number Function
 A palindrome number is a number that remains the same when its digits are reversed.
@@ -314,12 +349,12 @@ is_palindrome_number(78987)  # True
 is_palindrome_number(123)    # False
 """
 
+
 def is_palindrome_number(n: int) -> bool:
     """Return True if n is a palindrome in base-10."""
     n = _to_nonneg_int(n)
     s = str(n)
     return s == s[::-1]
-
 
 
 if __name__ == "__main__":
@@ -369,7 +404,9 @@ if __name__ == "__main__":
 
         while True:
             try:
-                num = int(input(f"Enter a number to test for '{selected_name}': ").strip())
+                num = int(
+                    input(f"Enter a number to test for '{selected_name}': ").strip()
+                )
             except ValueError:
                 print("❌ Please enter a valid integer number.\n")
                 continue
@@ -382,11 +419,17 @@ if __name__ == "__main__":
             else:
                 print(f"❌ {num} is NOT a {selected_name}.\n")
 
-            again = input("Do you want to test another number for this game? (y/n): ").strip().lower()
+            again = (
+                input("Do you want to test another number for this game? (y/n): ")
+                .strip()
+                .lower()
+            )
             if again != "y":
                 break
 
-        again_menu = input("\nDo you want to choose another game? (y/n): ").strip().lower()
+        again_menu = (
+            input("\nDo you want to choose another game? (y/n): ").strip().lower()
+        )
         if again_menu != "y":
             print("\n👋 Thanks for playing! See you next time!\n")
             break
