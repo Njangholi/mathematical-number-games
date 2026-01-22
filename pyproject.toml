@@ -1,0 +1,22 @@
+[project]
+name = "number-game"
+version = "0.1.0"
+
+# ==================== pylint ====================
+[tool.pylint.MAIN]
+# It will add src to pylint pathon path
+init-hook = "import sys; sys.path.append('./src')"
+
+[tool.pylint.'FORMAT']
+good-names = ['min_val']
+
+[tool.pylint.MESSAGES_CONTROL]
+disable = ["pointless-string-statement", "import-error"]
+
+# ==================== Pytest ====================
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+# ==================== MYPY  =====================
+[tool.mypy]
+ignore_missing_imports = true
