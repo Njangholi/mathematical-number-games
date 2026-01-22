@@ -38,12 +38,12 @@ jobs:
       - name: 🔍 Lint with pylint
         run: |
           echo "Running pylint..."
-          pylint games.py dashboard.py --disable=C0114,C0115,C0116 || true
+          pylint games.py dashboard.py --disable=C0114,C0115,C0116
 
       - name: 🧠 Run tests
         run: |
           echo "Running tests..."
-          pytest -q || true
+          pytest -q
 
       - name: ✅ Verify Streamlit App Import
         run: |
