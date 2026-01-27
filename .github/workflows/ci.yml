@@ -48,5 +48,5 @@ jobs:
       - name: ✅ Verify Streamlit App Import
         run: |
           echo "Checking Streamlit dashboard import..."
-          python -c "import streamlit; import src/dashboard;
+          python -c "import streamlit; import src.dashboard;
           print('Streamlit dashboard loaded successfully ✅')"
