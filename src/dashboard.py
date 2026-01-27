@@ -156,7 +156,7 @@ if "choice" not in st.session_state:
                     st.rerun()
     st.stop()
 
-choice = st.session_state.choice
+choice = st.session_state.get("choice")
 # --- Focused game view (after selection) ---
 with st.container(key="center"):
     with st.container(key="glass-container"):
