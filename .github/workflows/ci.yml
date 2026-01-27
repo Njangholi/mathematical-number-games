@@ -45,8 +45,12 @@ jobs:
           echo "Running tests..."
           pytest -q
 
-      - name: ✅ Verify Streamlit App Import
+      - name: 🖥️ Smoke test – Streamlit app import
+        env:
+          PYTHONPATH: src
         run: |
-          echo "Checking Streamlit dashboard import..."
-          python -c "import streamlit; import src.dashboard;
-          print('Streamlit dashboard loaded successfully ✅')"
+          echo "Running Streamlit import smoke test..."
+          python - <<EOF
+          import src.dashboard
+          print("Streamlit app entrypoint imported successfully ✅")
+          EOF
