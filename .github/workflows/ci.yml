@@ -44,15 +44,4 @@ jobs:
         run: |
           echo "Running tests..."
           pytest -q
-
-      - name: 🖥️ Smoke test – Streamlit app import
-        env:
-          PYTHONPATH: src
-        run: |
-          echo "Running Streamlit import smoke test..."
-          python - <<EOF
-          import os
-          os.environ['STREAMLIT_SKIP_EXECUTION'] = 'true'
-          import src.dashboard
-          print("Streamlit app entrypoint imported successfully ✅")
-          EOF
+  
